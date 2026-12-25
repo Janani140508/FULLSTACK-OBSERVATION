@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Stack Observation - Janani R S</title>
+<style>
+:root{color-scheme:light;--bg:#eef4ff;--card:#fff;--ink:#17284a;--blue:#1450b8;--soft:#e3edff;--line:#d5e2f8;--head:#1450b8;--warn:#b3403a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0b1424;--card:#142139;--ink:#e3ecfb;--blue:#93bcff;--soft:#1d3153;--line:#2a4067;--head:#173c7c;--warn:#ff9c93}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px}
+[hidden]{display:none!important}
+header{background:var(--head);color:#fff;border-radius:16px;padding:32px 28px}
+h1,h2,h3{line-height:1.3}
+h1{margin:0 0 12px;font-size:2rem}
+header p{margin:2px 0}
+h2,h3{color:var(--blue)}
+h2{margin:32px 0 12px}
+h3{margin:24px 0 4px;font-size:1.1rem}
+p{margin:4px 0}
+a{color:var(--blue)}
+.table,article{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.table{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--soft);color:var(--blue)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--soft)}
+td a{font-weight:600}
+.back{display:inline-block;margin-bottom:16px;font-weight:600}
+article{padding:24px}
+article h2{margin-top:0}
+.sample{display:inline-block;color:var(--warn);border:1px dashed var(--warn);border-radius:8px;padding:2px 10px;font-weight:600}
+pre{background:var(--soft);padding:12px 16px;border-radius:10px;overflow-x:auto}
+p{overflow-wrap:anywhere}
+figure{margin:16px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+.missing{border:1px dashed var(--warn);border-radius:10px;padding:16px;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+  <div id="home">
+  <header>
+    <h1>Full Stack Observation</h1>
+    <p><strong>Janani R S</strong></p>
+    <p>Register number: 2025503519</p>
+    <p>B.E. Computer Science and Engineering</p>
+    <p>Madras Institute of Technology, Anna University</p>
+  </header>
+
+  <h2>Index</h2>
+  <div class="table">
+    <table>
+      <thead><tr><th>Exp. No.</th><th>Date</th><th>Title</th></tr></thead>
+      <tbody id="index"></tbody>
+    </table>
+  </div>
+  </div>
+
+  <a class="back" href="#" id="back" hidden>Back to index</a>
+
+  <div id="entries"></div>
+  <noscript><p>Please enable JavaScript to view the entries.</p></noscript>
+</main>
+
+<script>
+/* ===== ADD YOUR EXPERIMENTS HERE =====
+   To add a class, copy one block from { to }, (including the comma),
+   paste it below the last one and change the values.
+   Leave code or demo as "" if there is no link. */
+const experiments = [
+
+  /* ----- Experiment 1: fill in the date and result ----- */
+  {
+    sample: false,
+    number: 1,
+    date: "24/12/2026",
+    title: "Study on installing and implementing Node.js, React, MongoDB and Angular",
+    overview: "To install Node.js, React, MongoDB and Angular, and verify each one with a version check and a basic run.",
+    result: "",   // write your result here
+    notes: "The steps below are for Windows.\n\n## 1. Node.js\nA runtime that runs JavaScript outside the browser.\n\n**Installation**\n1. Download the LTS installer from https://nodejs.org and run it with the default options.\n2. Open a new Command Prompt and check: `node -v` and `npm -v`\n\n**Implementation:** create `app.js`:\n\n```js\nconsole.log(\"Hello from Node.js\");\n```\n\nRun it with `node app.js`.\n\n## 2. React\nA library for building user interfaces.\n\n**Installation**\n\n```bash\nnpm create vite@latest react-app -- --template react\ncd react-app\nnpm install\n```\n\n**Implementation:** replace the code in `src/App.jsx`:\n\n```jsx\nexport default function App() {\n  return <h1>Hello from React</h1>;\n}\n```\n\nRun `npm run dev` and open http://localhost:5173\n\n## 3. MongoDB\nA document database.\n\n**Installation**\n1. Download MongoDB Community Server from https://www.mongodb.com/try/download/community\n2. Choose the Complete setup and keep \"Install MongoDB as a Service\" selected.\n3. Install MongoDB Shell from https://www.mongodb.com/try/download/shell\n4. Check: `mongosh --version`\n\n**Implementation:** run `mongosh`, then:\n\n```js\nuse college\ndb.students.insertOne({ name: \"Student 1\", department: \"CSE\" })\ndb.students.find()\n```\n\n## 4. Angular\nA framework for building web applications.\n\n**Installation**\n\n```bash\nnpm install -g @angular/cli\nng version\nng new angular-app\n```\n\n**Implementation:** in `angular-app`, open the main component's HTML file (`src/app/app.html` or `src/app/app.component.html`) and replace its content with:\n\n```html\n<h1>Hello from Angular</h1>\n```\n\nRun `ng serve` and open http://localhost:4200",
+    screenshots: [],
+    code: "",   // GitHub link to your code
+    demo: ""    // link to a working page
+  },
+
+];
+/* ===== NO NEED TO CHANGE ANYTHING BELOW ===== */
+
+function add(parent, tag, text) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  parent.appendChild(el);
+  return el;
+}
+
+// Displays README-style text: ## heading, ```code```, **label** and links
+function showNotes(box, text) {
+  text.split("```").forEach(function (part, i) {
+    if (i % 2) {
+      add(box, "pre", part.slice(part.indexOf("\n") + 1).trim());
+      return;
+    }
+    part.split("\n").forEach(function (line) {
+      if (!line.trim()) return;
+      const heading = line.startsWith("## ");
+      const el = add(box, heading ? "h3" : "p");
+      line.replace(/^## |\*\*|`/g, "").split(/(https?:\/\/[^\s]+)/).forEach(function (bit) {
+        if (/^https?:/.test(bit)) add(el, "a", bit).href = bit;
+        else el.appendChild(document.createTextNode(bit));
+      });
+    });
+  });
+}
+
+const index = document.getElementById("index");
+const entries = document.getElementById("entries");
+
+experiments.forEach(function (exp) {
+  const id = "exp-" + exp.number;
+
+  const row = add(index, "tr");
+  add(row, "td", exp.number);
+  add(row, "td", exp.date);
+  add(add(row, "td"), "a", exp.title).href = "#" + id;
+
+  const box = add(entries, "article");
+  box.id = id;
+  add(box, "h2", "Experiment " + exp.number + ": " + exp.title);
+  if (exp.sample) add(box, "p", "SAMPLE ENTRY, not yet completed").className = "sample";
+  add(box, "p", "Date: " + exp.date);
+  add(box, "h3", "Overview");
+  add(box, "p", exp.overview);
+  if (exp.notes) showNotes(box, exp.notes);
+  if (exp.result) {
+    add(box, "h3", "Result");
+    add(box, "p", exp.result);
+  }
+  if ((exp.screenshots || []).length) add(box, "h3", "Output");
+
+  (exp.screenshots || []).forEach(function (name) {
+    const figure = add(box, "figure");
+    const link = add(figure, "a");
+    link.href = "images/" + name;
+    const img = add(link, "img");
+    img.alt = "Experiment " + exp.number + " output: " + name;
+    img.onerror = function () {
+      link.remove();
+      add(figure, "p", "Screenshot not found: images/" + name).className = "missing";
+    };
+    img.src = "images/" + name;
+  });
+
+  [["View code on GitHub", exp.code], ["Open live demo", exp.demo]].forEach(function (item) {
+    if (item[1]) add(add(box, "p"), "a", item[0]).href = item[1];
+  });
+});
+
+// Shows the index first, or one experiment when the link ends in #exp-1, #exp-2 and so on
+function showPage() {
+  const id = location.hash.slice(1);
+  let found = false;
+  entries.querySelectorAll("article").forEach(function (box) {
+    box.hidden = box.id !== id;
+    if (!box.hidden) found = true;
+  });
+  document.getElementById("home").hidden = found;
+  document.getElementById("back").hidden = !found;
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", showPage);
+document.getElementById("back").addEventListener("click", function (event) {
+  event.preventDefault();
+  location.hash = "";
+  showPage();
+});
+showPage();
+</script>
+</body>
+</html>
